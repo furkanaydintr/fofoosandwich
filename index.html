@@ -116,16 +116,12 @@ dialog button{top:20px;right:20px;background:rgba(32,19,13,.55);color:#fff;-webk
 /* fok maskotu */
 .fk{display:block;position:absolute;right:26px;width:112px;height:86px;overflow:hidden;pointer-events:none}
 main .ic{position:relative}.fk img{width:112px;display:block;transform:translateY(100%) rotate(6deg);transition:transform .7s cubic-bezier(.2,1.25,.4,1)}.fk.var img{transform:translateY(4px)}
-/* dalga */
-.dalga{position:absolute;left:0;right:0;overflow:hidden;pointer-events:none}
-.dalga i{position:absolute;inset:0 -340px 0 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='48' viewBox='0 0 340 48'%3E%3Cpath d='M0 24C57 4 113 4 170 24S283 44 340 24V48H0Z' fill='%23fff' fill-opacity='.55'/%3E%3C/svg%3E") 0 0/340px 48px repeat-x;animation:dal2 13s linear infinite;-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
-@keyframes dal2{to{transform:translateX(-340px)}}
 /* malzemeler */
 .mal{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}.mal+.duz{display:none}
 .mal li{padding:8px 14px;border-radius:20px;background:var(--cam);border:1px solid var(--kenar);font-size:15px;line-height:1.35;animation:mal .5s cubic-bezier(.2,1.2,.4,1) backwards;animation-delay:calc(var(--i)*55ms + .28s)}
 @keyframes mal{from{opacity:0;transform:translateY(18px) scale(.85)}}
 .malb{display:block}.maln{display:block}
-@media(prefers-reduced-motion:reduce){.dalga i,.mal li{animation:none}.fk img{transition:none}}
+@media(prefers-reduced-motion:reduce){.mal li{animation:none}.fk img{transition:none}}
 /* tepsi servisi */
 .ur>.kut,.ice .kut{transition:transform .65s cubic-bezier(.18,1.15,.35,1),opacity .35s}.ur>span:first-child,.ice div>span:not(.kut){transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
 .pan{overflow:clip}.sakla>.kut{transform:translateX(90px) rotate(7deg);opacity:0}.ice .sakla>.kut{transform:translateX(-50px) rotate(-7deg)}.sakla>span:not(.kut){transform:translateY(16px);opacity:0}
@@ -146,7 +142,6 @@ header .saat{margin-top:7px;font-size:15.5px}.saat b{font-weight:650;color:var(-
 .bag{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:20px}
 .bag a{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 15px;border-radius:23px;background:rgba(255,255,255,.72);border:1px solid #fff;box-shadow:0 8px 20px -12px rgba(90,50,25,.5);color:var(--koyu);font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
 .bag svg{width:18px;height:18px;fill:var(--koyu)}.bag .yl{fill:var(--kirmizi)}
-.dalga{top:auto;bottom:0;height:64px;z-index:-1}.dalga i{opacity:1;background-size:340px 64px}
 @media(max-width:385px){.saat .paz{display:block}.saat .paz::before{content:none}}
 @media(max-width:374px){.bag a{padding:0 12px;font-size:14px}header .lg{width:132px;height:132px}}
 </style>
@@ -213,9 +208,8 @@ function kaydir(){const y=scrollY,lg=document.querySelector('.lg'),kay=document.
  if(kay){const o=kay.getBoundingClientRect(),n=o.left+Math.max(20,innerWidth/2-320);for(const k of kay.children){const f=Math.min(1,Math.abs(k.offsetLeft-kay.offsetLeft-kay.scrollLeft-(n-o.left))/k.offsetWidth),son=kay.scrollLeft+kay.clientWidth>=kay.scrollWidth-4;k.style.setProperty('--o',son?1:1-f*.07);k.style.setProperty('--s',son?1:1-f*.3)}}}
 let bek=0;const iste=()=>{if(!bek)bek=requestAnimationFrame(()=>{bek=0;nerede();kaydir()})};
 addEventListener('scroll',iste,{passive:true});document.addEventListener('scroll',iste,{passive:true,capture:true});addEventListener('resize',iste);ciz();nerede();
-/* fok, dalga, tepsi servisi, malzemeler */
+/* fok, tepsi servisi, malzemeler */
 {const FOK='fok.png';
-document.querySelector('header').insertAdjacentHTML('beforeend','<div class="dalga"><i></i></div>');
 const goz=new IntersectionObserver(l=>l.forEach(e=>e.target.classList.toggle('var',e.isIntersecting)),{rootMargin:'-50px 0px -14% 0px',threshold:.55});
 function kur(){
  for(const k of['b1','b3','b6']){const p=document.querySelector('#'+k+' .pan');if(!p||p.parentNode.querySelector('.fk'))continue;const f=document.createElement('div');f.className='fk';f.innerHTML=`<img src="${FOK}" alt="">`;p.before(f);f.style.top=p.offsetTop-86+'px';goz.observe(f)}}
